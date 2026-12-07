@@ -1,0 +1,20 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: vitasdk/vitasdk:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          (command -v cmake >/dev/null) || (apt-get update && apt-get install -y cmake)
+          mkdir build && cd build
+          cmake ..
+          make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ux0folders
+          path: build/ux0folders.skprx
